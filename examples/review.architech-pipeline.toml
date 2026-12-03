@@ -1,0 +1,18 @@
+# Copy to your target project's .architech-pipeline.toml.
+# Verification commands remain in its separate .copilot-pipeline.toml.
+schema_version = 1
+
+[workflow]
+profile = "review"
+decision_mode = "off" # "shadow" records optional TypeSafe advice without granting authority.
+concurrency = 2
+critique_rounds = 2
+critique_mode = "lean" # Four assessments, one critical review, optional one investigation, synthesis.
+planning_call_limit = 20
+diagnosis_call_limit = 8
+max_repairs = 3
+per_call_timeout = 900
+
+# Preferred work-item size, with explicit rationale required for larger atomic units.
+max_task_paths = 12
+max_task_response_bytes = 48000

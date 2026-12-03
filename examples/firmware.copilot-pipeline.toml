@@ -1,0 +1,26 @@
+# Firmware checks. Adapt to your PlatformIO project as .copilot-pipeline.toml.
+# Install PlatformIO and the project's dependencies before running the pipeline.
+# The pipeline does not upload/flash firmware automatically.
+[verification]
+commands = [
+  ["pio", "test", "-e", "native"],
+  ["pio", "run", "-e", "esp32s3"],
+]
+timeout_seconds = 900
+baseline_policy = "require_clean"
+manual_checks = [
+  "After deploying the verified firmware yourself, confirm the changed behavior on the device.",
+]
+# Explicit evidence boundaries: a passing build is not device validation.
+evidence = [
+  { argv = ["pio", "test", "-e", "native"], kind = "tested", scope = ["Native application and utility fixtures"], limitations = ["Production HTTP callbacks, display drawing and hardware concurrency are not exercised"] },
+  { argv = ["pio", "run", "-e", "esp32s3"], kind = "compiled", scope = ["Configured ESP32-S3 firmware compiles and links"], limitations = ["No firmware upload or physical execution"] },
+]
+unverified_boundaries = [
+  "Physical inputs, display drawing and device timing",
+  "Production HTTP callback behavior and hardware concurrency",
+  "Application timing under representative use",
+]
+manual_groups = [
+  { kind = "device", checks = ["After deploying the verified firmware yourself, confirm the changed behavior on the device."] },
+]

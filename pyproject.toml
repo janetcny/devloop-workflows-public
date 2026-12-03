@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "architech-devloop"
+version = "0.2.0"
+description = "Devloop Max: durable local LangGraph workflow with a tracked master plan"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph>=1.2,<2",
+  "langgraph-checkpoint-sqlite>=3,<4",
+  "langchain-core>=1,<2",
+]
+
+[project.optional-dependencies]
+openai = ["langchain-openai>=1,<2"]
+typesafe = ["typesafe-sdk>=0.7.5,<0.8"]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+devloop = "architech_pipeline.legacy:devloop_main"
+devloop-max = "architech_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["architech_pipeline", "architech_pipeline.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["live", ".git", ".venv"]

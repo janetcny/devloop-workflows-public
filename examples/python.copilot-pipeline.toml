@@ -1,0 +1,15 @@
+# Copy this file to .copilot-pipeline.toml in the project you run the pipeline on.
+[verification]
+commands = [
+  ["ruff", "check", "."],
+  ["pytest"],
+]
+timeout_seconds = 300
+baseline_policy = "require_clean"
+manual_checks = []
+# Adjust these declarations to the actual suites and boundaries in your project.
+evidence = [
+  { argv = ["ruff", "check", "."], kind = "analyzed", scope = ["Configured static lint rules"], limitations = ["No runtime behavior tested"] },
+  { argv = ["pytest"], kind = "tested", scope = ["Behavior asserted by the project's pytest suite"], limitations = ["Not a measured code-coverage report; external integrations may be mocked"] },
+]
+unverified_boundaries = ["Any production or integration surfaces not exercised by the declared suite"]

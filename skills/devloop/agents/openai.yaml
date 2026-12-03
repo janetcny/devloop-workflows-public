@@ -1,0 +1,4 @@
+interface:
+  display_name: "Devloop"
+  short_description: "Run the simple linear plan, build, and test workflow"
+  default_prompt: "Use $devloop to run the simple linear development workflow on this project."

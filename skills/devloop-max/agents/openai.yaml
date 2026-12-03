@@ -1,0 +1,4 @@
+interface:
+  display_name: "Devloop Max"
+  short_description: "Run tracked LangGraph tasks with independent reviews"
+  default_prompt: "Use $devloop-max to run the complex tracked LangGraph development workflow on this project."
